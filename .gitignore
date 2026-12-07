@@ -34,3 +34,5 @@ scripts/
 # OpenNext / Cloudflare
 .open-next
 .dev.vars
+# Original (uncompressed) event media; compressed copies live in R2
+media-originals/

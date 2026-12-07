@@ -16,6 +16,7 @@ import { YPL_ALBUM_NAME, YPL_PHOTO_FILES, YPL_PHOTOS, YPL_R2_FILES, YPL_R2_FOLDE
 import { GPL_ALBUM_NAME, GPL_PHOTOS, GPL_R2_FILES, GPL_R2_FOLDER } from "@/data/gpl";
 import { MONSOON_CUP_ALBUM_NAME, MONSOON_CUP_PHOTOS, MONSOON_CUP_R2_FILES, MONSOON_CUP_R2_FOLDER } from "@/data/monsoon-cup";
 import { ASSL_ALBUM_NAME, ASSL_CAROUSEL_FILES, ASSL_R2_FILES, ASSL_R2_FOLDER } from "@/data/assl";
+import { APL_ALBUM_NAME, APL_CAROUSEL_FILES, APL_R2_FILES, APL_R2_FOLDER } from "@/data/apl";
 import { sendGTMEvent } from "@next/third-parties/google";
 
 type YouTubeLink = { title: string; url: string };
@@ -32,6 +33,14 @@ type Album = {
 };
 
 const ALBUMS: Album[] = [
+  {
+    id: "apl",
+    name: APL_ALBUM_NAME,
+    r2Folder: APL_R2_FOLDER,
+    carouselFiles: APL_CAROUSEL_FILES,
+    r2Files: APL_R2_FILES,
+    youtubeLinks: [] as YouTubeLink[],
+  },
   {
     id: "opl",
     name: OPL_ALBUM_NAME,

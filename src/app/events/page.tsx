@@ -12,10 +12,20 @@ import { YPL_ALBUM_NAME, YPL_CARD_IMAGES } from "@/data/ypl";
 import { GPL_ALBUM_NAME, GPL_CARD_IMAGES } from "@/data/gpl";
 import { MONSOON_CUP_ALBUM_NAME, MONSOON_CUP_CARD_IMAGES } from "@/data/monsoon-cup";
 import { ASSL_ALBUM_NAME, ASSL_CAROUSEL_FILES, ASSL_R2_FOLDER } from "@/data/assl";
+import { APL_ALBUM_NAME, APL_CAROUSEL_FILES, APL_R2_FOLDER } from "@/data/apl";
 
 export const dynamic = "force-dynamic";
 
 const events = [
+  {
+    albumName: APL_ALBUM_NAME,
+    r2Folder: APL_R2_FOLDER,
+    r2Files: APL_CAROUSEL_FILES,
+    title: "APL",
+    category: "AURUS PREMIER LEAGUE",
+    stats: [{ value: "2026", label: "Year" }, { value: "14", label: "Teams" }, { value: "180+", label: "Players" }],
+    desc: "A 14-team cricket premier league bringing together 180+ players, from league matches to the trophy final.",
+  },
   {
     albumName: OPL_ALBUM_NAME,
     image: OPL_CARD_IMAGES,
