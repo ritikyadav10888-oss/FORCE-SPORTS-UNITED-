@@ -4,9 +4,13 @@ import { Toaster } from "@/components/ui/toaster";
 import { Analytics } from "@vercel/analytics/react";
 import SplashScreen from "@/components/SplashScreen";
 import { Providers } from "@/components/Providers";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
 import "./globals.css";
+import { GoogleTagManager } from "@next/third-parties/google";
+
 
 const SITE_URL = "https://forcesportsunited.com";
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -122,15 +126,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-THD947J4');`,
-          }}
-        />
+        <GoogleTagManager gtmId={GTM_ID} />
         <link rel="preconnect" href="https://media.forcesportsunited.com" />
         <link rel="dns-prefetch" href="https://media.forcesportsunited.com" />
       </head>
@@ -150,6 +146,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
         <Providers>
           <SplashScreen />
+          <AnalyticsTracker />
           {children}
           <Toaster />
           <Sonner />

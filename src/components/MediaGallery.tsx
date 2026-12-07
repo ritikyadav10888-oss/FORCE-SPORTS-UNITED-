@@ -16,6 +16,7 @@ import { YPL_ALBUM_NAME, YPL_PHOTO_FILES, YPL_PHOTOS, YPL_R2_FILES, YPL_R2_FOLDE
 import { GPL_ALBUM_NAME, GPL_PHOTOS, GPL_R2_FILES, GPL_R2_FOLDER } from "@/data/gpl";
 import { MONSOON_CUP_ALBUM_NAME, MONSOON_CUP_PHOTOS, MONSOON_CUP_R2_FILES, MONSOON_CUP_R2_FOLDER } from "@/data/monsoon-cup";
 import { ASSL_ALBUM_NAME, ASSL_CAROUSEL_FILES, ASSL_R2_FILES, ASSL_R2_FOLDER } from "@/data/assl";
+import { sendGTMEvent } from "@next/third-parties/google";
 
 type YouTubeLink = { title: string; url: string };
 
@@ -39,9 +40,9 @@ const ALBUMS: Album[] = [
     r2Files: OPL_R2_FILES,
     youtubeLinks: [] as YouTubeLink[],
   },
-  { 
-    id: "crce", 
-    name: CRCE_ALBUM_NAME, 
+  {
+    id: "crce",
+    name: CRCE_ALBUM_NAME,
     r2Folder: CRCE_R2_FOLDER,
     carouselFiles: CRCE_CAROUSEL_FILES,
     r2Files: CRCE_R2_FILES,
@@ -83,8 +84,8 @@ const ALBUMS: Album[] = [
     localFiles: [...YPL_PHOTOS, ...YPL_VIDEOS],
     youtubeLinks: [] as YouTubeLink[],
   },
-  { 
-    id: "gitanjali", 
+  {
+    id: "gitanjali",
     name: GPL_ALBUM_NAME,
     r2Folder: GPL_R2_FOLDER,
     carouselFiles: GPL_R2_FILES,
@@ -156,11 +157,11 @@ function AlbumCover({ folder, alt, specificFiles }: { folder: string; alt: strin
 export default function MediaGallery() {
   const searchParams = useSearchParams();
   const initialAlbumName = searchParams.get("album");
-  
+
   const [selectedAlbum, setSelectedAlbum] = useState<typeof ALBUMS[0] | null>(
     ALBUMS.find(a => a.name === initialAlbumName) || null
   );
-  
+
   const [images, setImages] = useState<string[]>([]);
   const [videos, setVideos] = useState<string[]>([]);
   const [youtubeVideos, setYoutubeVideos] = useState<YouTubeLink[]>([]);
@@ -178,9 +179,9 @@ export default function MediaGallery() {
 
   useEffect(() => {
     if (!selectedAlbum) return;
-    
+
     let isMounted = true;
-    
+
     async function fetchMedia() {
       setIsLoadingAssets(true);
       setVisibleCount(8);
@@ -198,11 +199,11 @@ export default function MediaGallery() {
         } else if (selectedAlbum!.localFiles && selectedAlbum!.localFiles.length > 0) {
           urls = selectedAlbum!.localFiles;
         }
-        
+
         if (isMounted) {
           const vids: string[] = [];
           const imgs: string[] = [];
-          
+
           urls.forEach(url => {
             const lowerUrl = url.toLowerCase();
             if (lowerUrl.includes(".mp4") || lowerUrl.includes(".mov") || lowerUrl.includes(".webm")) {
@@ -211,7 +212,7 @@ export default function MediaGallery() {
               imgs.push(url);
             }
           });
-          
+
           setVideos(vids);
           setImages(imgs);
           const links = selectedAlbum.youtubeLinks || [];
@@ -240,7 +241,7 @@ export default function MediaGallery() {
         if (isMounted) setIsLoadingAssets(false);
       }
     }
-    
+
     fetchMedia();
     return () => { isMounted = false };
   }, [selectedAlbum]);
@@ -255,7 +256,13 @@ export default function MediaGallery() {
           <div
             key={album.id}
             className="bg-card border border-border rounded-lg overflow-hidden hover:border-primary transition-colors cursor-pointer group flex flex-col h-full"
-            onClick={() => setSelectedAlbum(album)}
+            onClick={() => {
+              sendGTMEvent({
+                event: "album_view",
+                album_name: album.name
+              })
+              setSelectedAlbum(album)
+            }}
           >
             <div className="aspect-[4/3] w-full overflow-hidden relative pointer-events-none">
               {album.r2Folder ? (
@@ -284,21 +291,31 @@ export default function MediaGallery() {
 
   const handleSingleDownload = async (url: string, e: React.MouseEvent) => {
     e.preventDefault();
+
+    const isVideo = url.toLowerCase().includes('.mp4') || url.toLowerCase().includes('.mov') || url.toLowerCase().includes('.webm');
+    const prefix = isVideo ? 'video' : 'photo';
+
+    sendGTMEvent({
+      event: "media_download",
+      media_type: prefix,
+      media_url: url,
+      media_title: selectedAlbum.name,
+      media_description: `Downloading ${url} from ${selectedAlbum.name}`
+    });
+
     if (!('showSaveFilePicker' in window)) {
       window.open(url, '_blank');
       return;
     }
-    
+
     try {
-      const isVideo = url.toLowerCase().includes('.mp4') || url.toLowerCase().includes('.mov') || url.toLowerCase().includes('.webm');
-      const prefix = isVideo ? 'video' : 'photo';
       let ext = url.split('.').pop() || 'jpg';
-      ext = ext.split('?')[0]; 
-      
+      ext = ext.split('?')[0];
+
       const fileHandle = await (window as any).showSaveFilePicker({
         suggestedName: `${selectedAlbum?.name.replace(/\s+/g, '-')}-${prefix}.${ext}`,
       });
-      
+
       const writable = await fileHandle.createWritable();
       const response = await fetch(`${url}?download=true`, { cache: 'no-store' });
       await response.body?.pipeTo(writable);
@@ -315,7 +332,7 @@ export default function MediaGallery() {
     <div className="animate-fade-in-up">
       <div className="flex flex-col sm:flex-row items-center justify-between mb-8 gap-4">
         <h3 className="font-heading text-2xl font-bold text-center sm:text-left">{selectedAlbum.name}</h3>
-        
+
         <div className="flex flex-col items-center sm:items-end gap-2">
           <div className="flex gap-4">
 
@@ -339,7 +356,7 @@ export default function MediaGallery() {
       {isLoadingAssets ? (
         <div className="py-20 flex flex-col items-center justify-center text-muted-foreground">
           <Loader2 size={40} className="animate-spin mb-4 text-primary" />
-              <p className="font-heading tracking-widest uppercase">Loading gallery...</p>
+          <p className="font-heading tracking-widest uppercase">Loading gallery...</p>
         </div>
       ) : (
         <Tabs defaultValue="photos" className="w-full">
@@ -370,7 +387,16 @@ export default function MediaGallery() {
                       </div>
                       <div className="p-2 sm:p-3 bg-card border-t border-border flex gap-1.5 sm:gap-2">
                         <button
-                          onClick={() => window.open((src as any).src || src, '_blank')}
+                          onClick={() => {
+                            sendGTMEvent({
+                              event: "media_views",
+                              media_type: "photo",
+                              media_url: (src as any).src || src,
+                              media_title: selectedAlbum.name,
+                              media_description: `Viewing ${(src as any).src || src} from ${selectedAlbum.name}`
+                            })
+                            window.open((src as any).src || src, '_blank')
+                          }}
                           className="flex-1 bg-secondary text-foreground py-2.5 px-1 rounded font-heading text-[10px] sm:text-xs uppercase tracking-wider hover:bg-white hover:text-black transition-colors min-w-0"
                           title="View Image in New Tab"
                         >
@@ -381,7 +407,7 @@ export default function MediaGallery() {
                           className="flex-[1.2] bg-gradient-brand text-primary-foreground py-2.5 px-1 rounded font-heading text-[10px] sm:text-xs uppercase tracking-wider flex items-center justify-center gap-1 hover:opacity-90 transition-opacity min-w-0"
                           title="Download Image"
                         >
-                          <Download size={14} className="shrink-0" /> 
+                          <Download size={14} className="shrink-0" />
                           <span className="truncate">Download</span>
                         </button>
                       </div>
@@ -390,7 +416,7 @@ export default function MediaGallery() {
                 </div>
                 {visibleCount < images.length && (
                   <div className="flex justify-center mt-10">
-                    <button 
+                    <button
                       onClick={loadMore}
                       className="bg-secondary border border-border px-8 py-3 rounded font-heading text-sm uppercase tracking-widest hover:border-primary transition-colors text-foreground"
                     >
@@ -413,9 +439,9 @@ export default function MediaGallery() {
                   {videos.slice(0, visibleVideoCount).map((src, i) => (
                     <div key={`r2-${i}`} className="group overflow-hidden rounded-lg bg-black border border-border flex flex-col h-full">
                       <div className="relative aspect-video w-full bg-black">
-                        <video 
+                        <video
                           src={`${src}#t=0.5`}
-                          controls 
+                          controls
                           className="absolute inset-0 w-full h-full object-contain bg-black"
                           preload="metadata"
                           playsInline
@@ -429,12 +455,12 @@ export default function MediaGallery() {
                         >
                           <span className="truncate">View</span>
                         </button>
-                        <button 
+                        <button
                           onClick={(e) => handleSingleDownload(src, e)}
-                          className="flex-[1.2] bg-gradient-brand text-primary-foreground py-2.5 px-1 rounded font-heading text-[10px] sm:text-xs uppercase tracking-wider flex items-center justify-center gap-1 hover:opacity-90 transition-opacity min-w-0" 
+                          className="flex-[1.2] bg-gradient-brand text-primary-foreground py-2.5 px-1 rounded font-heading text-[10px] sm:text-xs uppercase tracking-wider flex items-center justify-center gap-1 hover:opacity-90 transition-opacity min-w-0"
                           title="Download Video"
                         >
-                          <Download size={14} className="shrink-0" /> 
+                          <Download size={14} className="shrink-0" />
                           <span className="truncate">Download</span>
                         </button>
                       </div>
@@ -443,7 +469,7 @@ export default function MediaGallery() {
                 </div>
                 {visibleVideoCount < videos.length && (
                   <div className="flex justify-center mt-10">
-                    <button 
+                    <button
                       onClick={loadMoreVideos}
                       className="bg-secondary border border-border px-8 py-3 rounded font-heading text-sm uppercase tracking-widest hover:border-primary transition-colors text-foreground"
                     >
@@ -463,8 +489,8 @@ export default function MediaGallery() {
             {youtubeVideos.length > 0 ? (() => {
               const playingItem = youtubeVideos.find((item) => getYouTubeId(item.url) === playingYouTubeId);
               return (
-              <div className="space-y-6 max-w-5xl mx-auto">
-                {playingItem && playingYouTubeId && (
+                <div className="space-y-6 max-w-5xl mx-auto">
+                  {playingItem && playingYouTubeId && (
                     <div className="overflow-hidden rounded-lg bg-card border border-primary/40">
                       <div className="relative aspect-video bg-black">
                         <iframe
@@ -481,50 +507,49 @@ export default function MediaGallery() {
                         <p className="font-heading text-sm tracking-widest uppercase text-primary">{playingItem.title}</p>
                       </div>
                     </div>
-                )}
+                  )}
 
-                <div className="flex gap-3 overflow-x-auto pb-1">
-                  {youtubeVideos.map((item) => {
-                    const yId = getYouTubeId(item.url);
-                    if (!yId) return null;
-                    const isPlaying = yId === playingYouTubeId;
-                    return (
-                      <button
-                        key={item.url}
-                        type="button"
-                        onClick={() => setPlayingYouTubeId(yId)}
-                        className={`group min-w-[160px] sm:min-w-0 flex-1 overflow-hidden rounded-lg bg-card border text-left transition-colors ${
-                          isPlaying
+                  <div className="flex gap-3 overflow-x-auto pb-1">
+                    {youtubeVideos.map((item) => {
+                      const yId = getYouTubeId(item.url);
+                      if (!yId) return null;
+                      const isPlaying = yId === playingYouTubeId;
+                      return (
+                        <button
+                          key={item.url}
+                          type="button"
+                          onClick={() => setPlayingYouTubeId(yId)}
+                          className={`group min-w-[160px] sm:min-w-0 flex-1 overflow-hidden rounded-lg bg-card border text-left transition-colors ${isPlaying
                             ? "border-primary"
                             : "border-border hover:border-primary/60"
-                        }`}
-                      >
-                        <div className="relative aspect-video bg-black">
-                          <img
-                            src={`https://i.ytimg.com/vi/${yId}/hqdefault.jpg`}
-                            alt={item.title}
-                            className={`w-full h-full object-cover ${isPlaying ? "opacity-40" : "group-hover:scale-105 transition-transform duration-500"}`}
-                          />
-                          {isPlaying ? (
-                            <span className="absolute inset-0 flex items-center justify-center font-heading text-[10px] sm:text-xs uppercase tracking-widest text-primary">
-                              Now playing
-                            </span>
-                          ) : (
-                            <span className="absolute inset-0 flex items-center justify-center">
-                              <span className="w-10 h-10 rounded-full bg-black/70 border border-primary/50 flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                                <Play size={16} className="ml-0.5 fill-current" />
+                            }`}
+                        >
+                          <div className="relative aspect-video bg-black">
+                            <img
+                              src={`https://i.ytimg.com/vi/${yId}/hqdefault.jpg`}
+                              alt={item.title}
+                              className={`w-full h-full object-cover ${isPlaying ? "opacity-40" : "group-hover:scale-105 transition-transform duration-500"}`}
+                            />
+                            {isPlaying ? (
+                              <span className="absolute inset-0 flex items-center justify-center font-heading text-[10px] sm:text-xs uppercase tracking-widest text-primary">
+                                Now playing
                               </span>
-                            </span>
-                          )}
-                        </div>
-                        <div className="p-3">
-                          <p className="font-heading text-xs tracking-widest uppercase text-primary truncate">{item.title}</p>
-                        </div>
-                      </button>
-                    );
-                  })}
+                            ) : (
+                              <span className="absolute inset-0 flex items-center justify-center">
+                                <span className="w-10 h-10 rounded-full bg-black/70 border border-primary/50 flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                                  <Play size={16} className="ml-0.5 fill-current" />
+                                </span>
+                              </span>
+                            )}
+                          </div>
+                          <div className="p-3">
+                            <p className="font-heading text-xs tracking-widest uppercase text-primary truncate">{item.title}</p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
               );
             })() : (
               <div className="py-20 text-center text-muted-foreground">

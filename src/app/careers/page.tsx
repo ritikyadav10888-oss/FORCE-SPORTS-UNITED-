@@ -5,6 +5,7 @@ import Layout from "@/components/Layout";
 import { ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { submitWebsiteForm } from "@/lib/submit-website-form";
+import { sendGTMEvent } from "@next/third-parties/google";
 
 const Careers = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -41,6 +42,11 @@ const Careers = () => {
             ? { field: "attachment", blob: resume, filename: resume.name }
             : undefined,
       });
+      sendGTMEvent({
+        event: "career_form",
+        role_applied: data.get("role") || "",
+        experience_range: data.get("experience") || ""
+      })
       toast({
         title: "Application Submitted",
         description: "Thank you for applying. We will get back to you shortly.",
@@ -83,7 +89,7 @@ const Careers = () => {
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form id="career-at-force" onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label htmlFor="name" className="text-xs font-bold uppercase text-muted-foreground tracking-wider">Full Name *</label>
@@ -133,7 +139,7 @@ const Careers = () => {
                   <input type="url" id="portfolio" name="portfolio" className="w-full bg-background border border-border rounded-md px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors" placeholder="https://yourwebsite.com" />
                 </div>
               </div>
-              
+
               <div className="space-y-2">
                 <label htmlFor="message" className="text-xs font-bold uppercase text-muted-foreground tracking-wider">Cover Letter / Why do you want to join us?</label>
                 <textarea id="message" name="message" rows={4} className="w-full bg-background border border-border rounded-md px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors resize-y" placeholder="Tell us a little about yourself and your passion for sports..." />

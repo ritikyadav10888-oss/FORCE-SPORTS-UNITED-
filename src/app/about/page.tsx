@@ -124,7 +124,7 @@ const About = () => (
           ].map((company) => {
             const CardWrapper = company.url ? 'a' : 'div';
             const wrapperProps = company.url ? { href: company.url, target: "_blank", rel: "noopener noreferrer" } : {};
-            
+
             return (
               <CardWrapper key={company.name} {...wrapperProps} className={`bg-card border border-border p-6 rounded-lg flex flex-col items-center justify-center gap-4 transition-colors group ${company.url ? 'hover:border-primary cursor-pointer' : 'hover:border-primary/50'}`}>
                 <div className="bg-white/95 w-full rounded-md p-3 flex items-center justify-center h-28">

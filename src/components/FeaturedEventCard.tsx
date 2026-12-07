@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Trophy } from "lucide-react";
 import { EventImageCarousel } from "@/components/EventImageCarousel";
 import { R2EventCarousel } from "@/components/R2EventCarousel";
+import { sendGTMEvent } from "@next/third-parties/google";
 
 interface FeaturedEventCardProps {
   event: any;
@@ -15,12 +16,17 @@ export default function FeaturedEventCard({ event, className = "" }: FeaturedEve
 
   const handleClick = () => {
     if (event.albumName) {
+      sendGTMEvent({
+        event: "album_view",
+        album_name: event.albumName
+      })
       router.push(`/media?album=${encodeURIComponent(event.albumName)}`);
     }
   };
 
   return (
     <div
+      id="event-card"
       onClick={handleClick}
       className={`@container bg-card border border-border rounded-lg overflow-hidden hover:border-primary transition-colors group flex flex-col min-w-0 ${event.albumName ? 'cursor-pointer' : ''} ${className}`}
     >
@@ -46,7 +52,7 @@ export default function FeaturedEventCard({ event, className = "" }: FeaturedEve
         <h3 className={`font-heading font-bold mb-[clamp(0.6rem,2.4cqi,1rem)] uppercase leading-tight text-[clamp(0.85rem,5cqi,1.25rem)] ${event.titleColor || ''}`}>
           {event.title}
         </h3>
-        
+
         {event.stats && event.stats.length > 0 ? (
           <div className="grid grid-cols-3 gap-[clamp(0.25rem,1.6cqi,0.5rem)] mb-[clamp(0.6rem,2.4cqi,1rem)]">
             {event.stats.slice(0, 3).map((stat: any, i: number) => {
@@ -77,7 +83,7 @@ export default function FeaturedEventCard({ event, className = "" }: FeaturedEve
             {event.players && <span className="text-[clamp(0.6rem,2.6cqi,0.75rem)] bg-[#241a18] px-3 py-1.5 rounded text-primary">{event.players}</span>}
           </div>
         )}
-        
+
         <p className="text-muted-foreground text-[clamp(0.7rem,3.2cqi,0.875rem)] leading-relaxed flex-1 mt-[clamp(0.25rem,1.2cqi,0.5rem)]">
           {event.desc}
         </p>
