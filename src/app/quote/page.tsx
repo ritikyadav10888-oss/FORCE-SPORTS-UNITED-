@@ -53,8 +53,6 @@ const Quote = () => {
       });
       sendGTMEvent({
         event: "quote_form",
-        name: form.name,
-        company: form.company,
         event_type: form.eventType,
         number_of_teams: form.teams,
         start_date: form.dateStart,

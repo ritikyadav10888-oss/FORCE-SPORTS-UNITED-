@@ -94,16 +94,16 @@ async function sendWithWorkerSmtp({ subject, html, replyTo, attachments }: SiteE
       return;
     } catch (error) {
       lastError = error;
-      console.error(`Hostinger SMTP failed on port ${attempt.port}:`, error);
+      console.error(`SMTP failed on port ${attempt.port}:`, error);
     }
   }
 
-  throw lastError instanceof Error ? lastError : new Error("Hostinger SMTP send failed");
+  throw lastError instanceof Error ? lastError : new Error("SMTP send failed");
 }
 
 export async function sendSiteEmail(email: SiteEmail) {
   if (!(await isMailConfigured())) {
-    throw new Error("Hostinger SMTP is not configured. Set SMTP_HOST, SMTP_USER, and SMTP_PASS.");
+    throw new Error("SMTP is not configured. Set SMTP_HOST, SMTP_USER, and SMTP_PASS.");
   }
 
   const toEmail = await getToEmail();

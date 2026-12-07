@@ -38,10 +38,8 @@ const Contact = () => {
       });
       sendGTMEvent({
         event: "contact_form",
-        name: form.name,
         event_type: form.eventType,
         budget: form.budget,
-        company: form.company
       })
       toast({ title: "Message sent!", description: "We'll get back to you within 24 hours." });
       setForm({ name: "", company: "", email: "", phone: "", eventType: "", budget: "", message: "" });

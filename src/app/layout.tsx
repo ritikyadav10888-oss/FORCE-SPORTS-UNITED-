@@ -10,7 +10,8 @@ import { GoogleTagManager } from "@next/third-parties/google";
 
 
 const SITE_URL = "https://forcesportsunited.com";
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+// Public container ID (not a secret). The env var can override it per environment.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-528ZJ7HT";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -133,7 +134,7 @@ export default function RootLayout({
       <body className="antialiased min-h-screen bg-background text-foreground">
         <noscript>
           <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-THD947J4"
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
