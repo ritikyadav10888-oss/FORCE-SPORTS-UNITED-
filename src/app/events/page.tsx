@@ -17,6 +17,12 @@ export const dynamic = "force-dynamic";
 
 const events = [
   {
+    title: "APL",
+    category: "AURUS PREMIER LEAGUE",
+    stats: [{ value: "2026", label: "Year" }, { value: "14", label: "Teams" }, { value: "180+", label: "Players" }],
+    desc: "A 14-team premier league bringing together 180+ players for a full season of competitive match play.",
+  },
+  {
     albumName: OPL_ALBUM_NAME,
     image: OPL_CARD_IMAGES,
     hasImage: true,
