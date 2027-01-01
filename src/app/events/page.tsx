@@ -21,13 +21,13 @@ export const dynamic = "force-dynamic";
 
 const events = [
   {
-    albumName: APL_ALBUM_NAME,
-    r2Folder: APL_R2_FOLDER,
-    r2Files: APL_CAROUSEL_FILES,
-    title: "APL",
-    category: "AURUS PREMIER LEAGUE",
-    stats: [{ value: "2026", label: "Year" }, { value: "14", label: "Teams" }, { value: "180+", label: "Players" }],
-    desc: "A 14-team cricket premier league bringing together 180+ players, from league matches to the trophy final.",
+    albumName: YPL_S7_ALBUM_NAME,
+    r2Folder: YPL_S7_R2_FOLDER,
+    r2Files: YPL_S7_CAROUSEL_FILES,
+    title: "YPL - Season 7",
+    category: "YOGI NAGAR PREMIER LEAGUE",
+    stats: [{ value: "7", label: "Season" }, { value: "19", label: "Teams" }, { value: "200+", label: "Players" }],
+    desc: "Season 7 of the Yogi Nagar Premier League, run with the Yogi Nagar Youth Foundation: 19 teams and 200+ players.",
   },
   {
     albumName: RAPL_ALBUM_NAME,
@@ -48,13 +48,13 @@ const events = [
     desc: "The 10th season of the Lokhandwala Premier League, with 50 teams and 1,000+ participants across men's, women's, kids' and legends (40+) divisions.",
   },
   {
-    albumName: YPL_S7_ALBUM_NAME,
-    r2Folder: YPL_S7_R2_FOLDER,
-    r2Files: YPL_S7_CAROUSEL_FILES,
-    title: "YPL - Season 7",
-    category: "YOGI NAGAR PREMIER LEAGUE",
-    stats: [{ value: "7", label: "Season" }, { value: "19", label: "Teams" }, { value: "200+", label: "Players" }],
-    desc: "Season 7 of the Yogi Nagar Premier League, run with the Yogi Nagar Youth Foundation: 19 teams and 200+ players.",
+    albumName: APL_ALBUM_NAME,
+    r2Folder: APL_R2_FOLDER,
+    r2Files: APL_CAROUSEL_FILES,
+    title: "APL",
+    category: "AURUS PREMIER LEAGUE",
+    stats: [{ value: "2026", label: "Year" }, { value: "14", label: "Teams" }, { value: "180+", label: "Players" }],
+    desc: "A 14-team cricket premier league bringing together 180+ players, from league matches to the trophy final.",
   },
   {
     albumName: OPL_ALBUM_NAME,

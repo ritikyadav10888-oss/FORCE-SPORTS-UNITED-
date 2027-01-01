@@ -26,10 +26,10 @@ import {
 import Layout from "@/components/Layout";
 import FeaturedEventCard from "@/components/FeaturedEventCard";
 import heroBg from "@/assets/hero-bg.jpg";
-import { OPL_ALBUM_NAME, OPL_CARD_IMAGES } from "@/data/opl";
-import { CRCE_ALBUM_NAME, CRCE_CARD_IMAGES } from "@/data/crce";
-import { MONSOON_MATCH_ALBUM_NAME, MONSOON_MATCH_CARD_IMAGES } from "@/data/monsoon-match";
-import { GPL_ALBUM_NAME, GPL_CARD_IMAGES } from "@/data/gpl";
+import { YPL_S7_ALBUM_NAME, YPL_S7_CAROUSEL_FILES, YPL_S7_R2_FOLDER } from "@/data/ypl-season-7";
+import { RAPL_ALBUM_NAME, RAPL_CAROUSEL_FILES, RAPL_R2_FOLDER } from "@/data/rapl";
+import { LPL_S10_ALBUM_NAME, LPL_S10_CAROUSEL_FILES, LPL_S10_R2_FOLDER } from "@/data/lpl-season-10";
+import { APL_ALBUM_NAME, APL_CAROUSEL_FILES, APL_R2_FOLDER } from "@/data/apl";
 
 const stats = [
   { icon: Users, value: "2500+", label: "Participants" },
@@ -75,44 +75,44 @@ const verticals = [
 
 const featuredEvents = [
   {
-    image: OPL_CARD_IMAGES,
-    albumName: OPL_ALBUM_NAME,
-    hasImage: true,
-    title: "OCTACREST PREMIER LEAGUE (OPL)",
+    albumName: YPL_S7_ALBUM_NAME,
+    r2Folder: YPL_S7_R2_FOLDER,
+    r2Files: YPL_S7_CAROUSEL_FILES,
+    title: "YPL - SEASON 7",
     titleColor: "text-foreground",
-    category: "OCTACREST PREMIER LEAGUE",
-    stats: [{ value: "2026", label: "Year" }, { value: "Monsoon", label: "Edition" }, { value: "1", label: "Season" }],
-    desc: "Monsoon cricket league featuring franchise-style team auctions and competitive match play.",
+    category: "YOGI NAGAR PREMIER LEAGUE",
+    stats: [{ value: "7", label: "Season" }, { value: "19", label: "Teams" }, { value: "200+", label: "Players" }],
+    desc: "Season 7 of the Yogi Nagar Premier League, run with the Yogi Nagar Youth Foundation: 19 teams and 200+ players.",
   },
   {
-    image: CRCE_CARD_IMAGES,
-    albumName: CRCE_ALBUM_NAME,
-    hasImage: true,
-    title: "FR. CRCE ALUMNI SPORTS LEAGUE",
+    albumName: RAPL_ALBUM_NAME,
+    r2Folder: RAPL_R2_FOLDER,
+    r2Files: RAPL_CAROUSEL_FILES,
+    title: "RAPL - SEASON 4",
     titleColor: "text-foreground",
-    category: "Alumni Event",
-    stats: [{ value: "2026", label: "Year" }, { value: "8", label: "Teams" }, { value: "64", label: "Players" }],
-    desc: "Alumni event bringing together former students for an exciting sports league."
+    category: "RA RESIDENCES PREMIER LEAGUE",
+    stats: [{ value: "4", label: "Season" }, { value: "2026", label: "Year" }],
+    desc: "Season 4 of the RA Residences Premier League, played across multiple match days.",
   },
   {
-    albumName: MONSOON_MATCH_ALBUM_NAME,
-    image: MONSOON_MATCH_CARD_IMAGES.slice(0, 4),
-    hasImage: true,
-    title: "MONSOON MATCH",
+    albumName: LPL_S10_ALBUM_NAME,
+    r2Folder: LPL_S10_R2_FOLDER,
+    r2Files: LPL_S10_CAROUSEL_FILES,
+    title: "LPL - SEASON 10",
     titleColor: "text-foreground",
-    category: "MONSOON CRICKET",
-    stats: [{ value: "2026", label: "Year" }, { value: "Monsoon", label: "Season" }, { value: "1", label: "Sport" }],
-    desc: "On-ground monsoon cricket with match photography and video coverage.",
+    category: "LOKHANDWALA PREMIER LEAGUE",
+    stats: [{ value: "10", label: "Season" }, { value: "50", label: "Teams" }, { value: "1000+", label: "Participants" }],
+    desc: "The 10th season of the Lokhandwala Premier League, with 50 teams and 1,000+ participants across men's, women's, kids' and legends (40+) divisions.",
   },
   {
-    albumName: GPL_ALBUM_NAME,
-    image: GPL_CARD_IMAGES,
-    hasImage: true,
-    title: "GPL",
+    albumName: APL_ALBUM_NAME,
+    r2Folder: APL_R2_FOLDER,
+    r2Files: APL_CAROUSEL_FILES,
+    title: "APL",
     titleColor: "text-foreground",
-    category: "CORPORATE LEAGUE",
-    stats: [{ value: "120", label: "Players" }, { value: "Mixed", label: "Categories" }, { value: "Corp", label: "Event" }],
-    desc: "Corporate event featuring professional cricket matches and a grand prize distribution.",
+    category: "AURUS PREMIER LEAGUE",
+    stats: [{ value: "2026", label: "Year" }, { value: "14", label: "Teams" }, { value: "180+", label: "Players" }],
+    desc: "A 14-team cricket premier league bringing together 180+ players, from league matches to the trophy final.",
   },
 ];
 
