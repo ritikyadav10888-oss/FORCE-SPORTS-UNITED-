@@ -13,6 +13,7 @@ import { GPL_ALBUM_NAME, GPL_CARD_IMAGES } from "@/data/gpl";
 import { MONSOON_CUP_ALBUM_NAME, MONSOON_CUP_CARD_IMAGES } from "@/data/monsoon-cup";
 import { ASSL_ALBUM_NAME, ASSL_CAROUSEL_FILES, ASSL_R2_FOLDER } from "@/data/assl";
 import { APL_ALBUM_NAME, APL_CAROUSEL_FILES, APL_R2_FOLDER } from "@/data/apl";
+import { RAPL_ALBUM_NAME, RAPL_CAROUSEL_FILES, RAPL_R2_FOLDER } from "@/data/rapl";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +26,27 @@ const events = [
     category: "AURUS PREMIER LEAGUE",
     stats: [{ value: "2026", label: "Year" }, { value: "14", label: "Teams" }, { value: "180+", label: "Players" }],
     desc: "A 14-team cricket premier league bringing together 180+ players, from league matches to the trophy final.",
+  },
+  {
+    albumName: RAPL_ALBUM_NAME,
+    r2Folder: RAPL_R2_FOLDER,
+    r2Files: RAPL_CAROUSEL_FILES,
+    title: "RAPL - Season 4",
+    category: "RA RESIDENCES PREMIER LEAGUE",
+    stats: [{ value: "4", label: "Season" }, { value: "2026", label: "Year" }],
+    desc: "Season 4 of the RA Residences Premier League, played across multiple match days.",
+  },
+  {
+    title: "LPL - Season 10",
+    category: "LOKHANDWALA PREMIER LEAGUE",
+    stats: [{ value: "10", label: "Season" }, { value: "50", label: "Teams" }, { value: "1000+", label: "Participants" }],
+    desc: "The 10th season of the Lokhandwala Premier League, with 50 teams and 1,000+ participants.",
+  },
+  {
+    title: "YPL - Season 7",
+    category: "YOGI NAGAR PREMIER LEAGUE",
+    stats: [{ value: "7", label: "Season" }, { value: "19", label: "Teams" }, { value: "200+", label: "Players" }],
+    desc: "Season 7 of the Yogi Nagar Premier League, run with the Yogi Nagar Youth Foundation: 19 teams and 200+ players.",
   },
   {
     albumName: OPL_ALBUM_NAME,
