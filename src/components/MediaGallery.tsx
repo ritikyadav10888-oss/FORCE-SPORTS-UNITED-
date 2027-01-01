@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Download, Loader2, Play } from "lucide-react";
-import { listFilesInFolder, getFileUrlFromR2, r2PublicUrl } from "@/lib/r2";
+import { r2PublicUrl } from "@/lib/r2";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSearchParams } from "next/navigation";
 import mediaImg from "@/assets/media-production.jpg";
@@ -136,42 +136,6 @@ function getYouTubeId(url: string) {
   return (match && match[2].length === 11) ? match[2] : null;
 }
 
-function AlbumCover({ folder, alt, specificFiles }: { folder: string; alt: string; specificFiles?: string[] }) {
-  const [coverUrl, setCoverUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    let isMounted = true;
-    async function fetchCover() {
-      try {
-        let imageKey: string | undefined;
-        if (specificFiles && specificFiles.length > 0) {
-          imageKey = specificFiles.map(f => `${folder}/${f}`).find(k => !k.toLowerCase().endsWith('.mp4') && !k.toLowerCase().endsWith('.mov'));
-        } else {
-          const keys = await listFilesInFolder(folder);
-          imageKey = keys.find(k => !k.toLowerCase().endsWith('.mp4') && !k.toLowerCase().endsWith('.mov'));
-        }
-        if (imageKey && isMounted) {
-          const url = await getFileUrlFromR2(imageKey);
-          setCoverUrl(url);
-        }
-      } catch (err) {
-        console.error("Failed to load cover for", folder, err);
-      }
-    }
-    fetchCover();
-    return () => { isMounted = false };
-  }, [folder]);
-
-  return (
-    <img
-      src={coverUrl || mediaImg.src}
-      alt={alt}
-      className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${!coverUrl ? 'opacity-50' : ''}`}
-      loading="lazy"
-    />
-  );
-}
-
 export default function MediaGallery() {
   const searchParams = useSearchParams();
   const initialAlbumName = searchParams.get("album");
@@ -211,9 +175,6 @@ export default function MediaGallery() {
           urls = selectedAlbum!.r2Files.map((file) => r2PublicUrl(`${selectedAlbum!.r2Folder}/${file}`));
         } else if (selectedAlbum!.carouselFiles?.length && selectedAlbum!.r2Folder) {
           urls = selectedAlbum!.carouselFiles.map((file) => r2PublicUrl(`${selectedAlbum!.r2Folder}/${file}`));
-        } else if (selectedAlbum!.r2Folder) {
-          const keys = await listFilesInFolder(selectedAlbum!.r2Folder);
-          urls = keys.map((key) => r2PublicUrl(key));
         } else if (selectedAlbum!.localFiles && selectedAlbum!.localFiles.length > 0) {
           urls = selectedAlbum!.localFiles;
         }
@@ -244,9 +205,7 @@ export default function MediaGallery() {
           setYoutubeVideos(links);
           setPlayingYouTubeId(links.map((item) => getYouTubeId(item.url)).find(Boolean) || null);
           if (selectedAlbum!.r2Folder && selectedAlbum!.carouselFiles?.length) {
-            const fallbackUrls = await Promise.all(
-              selectedAlbum!.carouselFiles.map((f) => getFileUrlFromR2(`${selectedAlbum!.r2Folder}/${f}`))
-            );
+            const fallbackUrls = selectedAlbum!.carouselFiles.map((f) => r2PublicUrl(`${selectedAlbum!.r2Folder}/${f}`));
             setImages(fallbackUrls.filter((url) => !url.toLowerCase().match(/\.(mp4|mov|webm)$/)));
             setVideos(fallbackUrls.filter((url) => url.toLowerCase().match(/\.(mp4|mov|webm)$/)));
           } else {
