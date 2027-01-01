@@ -18,6 +18,7 @@ import { MONSOON_CUP_ALBUM_NAME, MONSOON_CUP_PHOTOS, MONSOON_CUP_R2_FILES, MONSO
 import { ASSL_ALBUM_NAME, ASSL_CAROUSEL_FILES, ASSL_R2_FILES, ASSL_R2_FOLDER } from "@/data/assl";
 import { APL_ALBUM_NAME, APL_CAROUSEL_FILES, APL_R2_FILES, APL_R2_FOLDER } from "@/data/apl";
 import { RAPL_ALBUM_NAME, RAPL_CAROUSEL_FILES, RAPL_R2_FILES, RAPL_R2_FOLDER } from "@/data/rapl";
+import { LPL_S10_ALBUM_NAME, LPL_S10_CAROUSEL_FILES, LPL_S10_R2_FILES, LPL_S10_R2_FOLDER } from "@/data/lpl-season-10";
 import { sendGTMEvent } from "@next/third-parties/google";
 
 type YouTubeLink = { title: string; url: string };
@@ -48,6 +49,14 @@ const ALBUMS: Album[] = [
     r2Folder: RAPL_R2_FOLDER,
     carouselFiles: RAPL_CAROUSEL_FILES,
     r2Files: RAPL_R2_FILES,
+    youtubeLinks: [] as YouTubeLink[],
+  },
+  {
+    id: "lpl-season-10",
+    name: LPL_S10_ALBUM_NAME,
+    r2Folder: LPL_S10_R2_FOLDER,
+    carouselFiles: LPL_S10_CAROUSEL_FILES,
+    r2Files: LPL_S10_R2_FILES,
     youtubeLinks: [] as YouTubeLink[],
   },
   {

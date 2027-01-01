@@ -14,6 +14,7 @@ import { MONSOON_CUP_ALBUM_NAME, MONSOON_CUP_CARD_IMAGES } from "@/data/monsoon-
 import { ASSL_ALBUM_NAME, ASSL_CAROUSEL_FILES, ASSL_R2_FOLDER } from "@/data/assl";
 import { APL_ALBUM_NAME, APL_CAROUSEL_FILES, APL_R2_FOLDER } from "@/data/apl";
 import { RAPL_ALBUM_NAME, RAPL_CAROUSEL_FILES, RAPL_R2_FOLDER } from "@/data/rapl";
+import { LPL_S10_ALBUM_NAME, LPL_S10_CAROUSEL_FILES, LPL_S10_R2_FOLDER } from "@/data/lpl-season-10";
 
 export const dynamic = "force-dynamic";
 
@@ -37,10 +38,13 @@ const events = [
     desc: "Season 4 of the RA Residences Premier League, played across multiple match days.",
   },
   {
+    albumName: LPL_S10_ALBUM_NAME,
+    r2Folder: LPL_S10_R2_FOLDER,
+    r2Files: LPL_S10_CAROUSEL_FILES,
     title: "LPL - Season 10",
     category: "LOKHANDWALA PREMIER LEAGUE",
     stats: [{ value: "10", label: "Season" }, { value: "50", label: "Teams" }, { value: "1000+", label: "Participants" }],
-    desc: "The 10th season of the Lokhandwala Premier League, with 50 teams and 1,000+ participants.",
+    desc: "The 10th season of the Lokhandwala Premier League, with 50 teams and 1,000+ participants across men's, women's, kids' and legends (40+) divisions.",
   },
   {
     title: "YPL - Season 7",
