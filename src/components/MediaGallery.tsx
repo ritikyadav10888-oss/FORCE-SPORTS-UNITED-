@@ -19,6 +19,7 @@ import { ASSL_ALBUM_NAME, ASSL_CAROUSEL_FILES, ASSL_R2_FILES, ASSL_R2_FOLDER } f
 import { APL_ALBUM_NAME, APL_CAROUSEL_FILES, APL_R2_FILES, APL_R2_FOLDER } from "@/data/apl";
 import { RAPL_ALBUM_NAME, RAPL_CAROUSEL_FILES, RAPL_R2_FILES, RAPL_R2_FOLDER } from "@/data/rapl";
 import { LPL_S10_ALBUM_NAME, LPL_S10_CAROUSEL_FILES, LPL_S10_R2_FILES, LPL_S10_R2_FOLDER } from "@/data/lpl-season-10";
+import { YPL_S7_ALBUM_NAME, YPL_S7_CAROUSEL_FILES, YPL_S7_R2_FILES, YPL_S7_R2_FOLDER } from "@/data/ypl-season-7";
 import { sendGTMEvent } from "@next/third-parties/google";
 
 type YouTubeLink = { title: string; url: string };
@@ -57,6 +58,14 @@ const ALBUMS: Album[] = [
     r2Folder: LPL_S10_R2_FOLDER,
     carouselFiles: LPL_S10_CAROUSEL_FILES,
     r2Files: LPL_S10_R2_FILES,
+    youtubeLinks: [] as YouTubeLink[],
+  },
+  {
+    id: "ypl-season-7",
+    name: YPL_S7_ALBUM_NAME,
+    r2Folder: YPL_S7_R2_FOLDER,
+    carouselFiles: YPL_S7_CAROUSEL_FILES,
+    r2Files: YPL_S7_R2_FILES,
     youtubeLinks: [] as YouTubeLink[],
   },
   {

@@ -15,6 +15,7 @@ import { ASSL_ALBUM_NAME, ASSL_CAROUSEL_FILES, ASSL_R2_FOLDER } from "@/data/ass
 import { APL_ALBUM_NAME, APL_CAROUSEL_FILES, APL_R2_FOLDER } from "@/data/apl";
 import { RAPL_ALBUM_NAME, RAPL_CAROUSEL_FILES, RAPL_R2_FOLDER } from "@/data/rapl";
 import { LPL_S10_ALBUM_NAME, LPL_S10_CAROUSEL_FILES, LPL_S10_R2_FOLDER } from "@/data/lpl-season-10";
+import { YPL_S7_ALBUM_NAME, YPL_S7_CAROUSEL_FILES, YPL_S7_R2_FOLDER } from "@/data/ypl-season-7";
 
 export const dynamic = "force-dynamic";
 
@@ -47,6 +48,9 @@ const events = [
     desc: "The 10th season of the Lokhandwala Premier League, with 50 teams and 1,000+ participants across men's, women's, kids' and legends (40+) divisions.",
   },
   {
+    albumName: YPL_S7_ALBUM_NAME,
+    r2Folder: YPL_S7_R2_FOLDER,
+    r2Files: YPL_S7_CAROUSEL_FILES,
     title: "YPL - Season 7",
     category: "YOGI NAGAR PREMIER LEAGUE",
     stats: [{ value: "7", label: "Season" }, { value: "19", label: "Teams" }, { value: "200+", label: "Players" }],
