@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
-import { Analytics } from "@vercel/analytics/react";
 import SplashScreen from "@/components/SplashScreen";
 import { Providers } from "@/components/Providers";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
@@ -152,7 +151,6 @@ export default function RootLayout({
           <Toaster />
           <Sonner />
         </Providers>
-        <Analytics />
       </body>
     </html>
   );
