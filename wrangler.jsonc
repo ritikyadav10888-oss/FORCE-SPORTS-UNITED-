@@ -12,6 +12,7 @@
     "NEXT_PUBLIC_GA_ID": "G-LN6T64ZX25",
     "NEXT_PUBLIC_GTM_ID": "GTM-528ZJ7HT",
     "NEXT_PUBLIC_R2_PUBLIC_URL": "https://media.forcesportsunited.com",
+    "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAHNj2d6xP8X4CJW7",
     // Workers cannot open sockets to Cloudflare-hosted IPs (smtp.hostinger.com is one),
     // so production sends through Google Workspace. SMTP_PASS is an encrypted Worker secret
     // (a Google app password for SMTP_USER). Never commit it.

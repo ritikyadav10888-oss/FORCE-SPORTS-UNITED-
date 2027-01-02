@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import Script from "next/script";
 
 // Public Turnstile site key. The matching secret key is the TURNSTILE_SECRET_KEY Worker secret.
-// While no site key is set, the widget is not shown and the server skips the check.
-export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+// Site keys are public by design. Its widget allows forcesportsunited.com and www.forcesportsunited.com.
+export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAHNj2d6xP8X4CJW7";
 
 type Turnstile = {
   render(el: HTMLElement, options: Record<string, unknown>): string;
