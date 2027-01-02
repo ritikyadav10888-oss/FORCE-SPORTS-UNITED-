@@ -4,7 +4,8 @@ import { useState } from "react";
 import Layout from "@/components/Layout";
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { submitWebsiteForm } from "@/lib/submit-website-form";
+import { submitWebsiteForm, FormSubmitError } from "@/lib/submit-website-form";
+import { HoneypotField, TurnstileWidget, TURNSTILE_SITE_KEY } from "@/components/FormSpamGuard";
 import { sendGTMEvent } from "@next/third-parties/google";
 
 const eventTypes = ["Box Cricket", "Cricket League", "Corporate Tournament", "Marathon", "Multi-Sport Event", "Other"];
@@ -13,9 +14,16 @@ const Contact = () => {
   const { toast } = useToast();
   const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", eventType: "", budget: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
+  const [honeypot, setHoneypot] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      toast({ title: "Please complete the security check", description: "Tick the box above the button, then send again.", variant: "destructive" });
+      return;
+    }
     setIsSubmitting(true);
     try {
       await submitWebsiteForm({
@@ -23,7 +31,7 @@ const Contact = () => {
         localInit: {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(form),
+          body: JSON.stringify({ ...form, turnstileToken, company_website: honeypot }),
         },
         fields: {
           _subject: `Force Sports United — New contact enquiry from ${form.name}`,
@@ -43,10 +51,12 @@ const Contact = () => {
       })
       toast({ title: "Message sent!", description: "We'll get back to you within 24 hours." });
       setForm({ name: "", company: "", email: "", phone: "", eventType: "", budget: "", message: "" });
-    } catch {
-      toast({ title: "Something went wrong", description: "Please try again or reach us on WhatsApp.", variant: "destructive" });
+    } catch (err) {
+      const description = err instanceof FormSubmitError && err.message ? err.message : "Please try again or reach us on WhatsApp.";
+      toast({ title: "Something went wrong", description, variant: "destructive" });
     } finally {
       setIsSubmitting(false);
+      setTurnstileReset((n) => n + 1);
     }
   };
 
@@ -126,6 +136,8 @@ const Contact = () => {
               <label className="block text-xs font-heading tracking-wider uppercase mb-2">Message *</label>
               <textarea required rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={`${inputClass} resize-none`} placeholder="Tell us about your event..." />
             </div>
+            <HoneypotField value={honeypot} onChange={setHoneypot} />
+            <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileReset} />
             <button type="submit" disabled={isSubmitting} className="w-full bg-gradient-brand px-8 py-4 rounded font-heading text-sm tracking-wider uppercase text-primary-foreground hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed">
               {isSubmitting ? "Sending..." : "Send Message"}
             </button>

@@ -4,20 +4,33 @@ import { useState } from "react";
 import Layout from "@/components/Layout";
 import { ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { submitWebsiteForm } from "@/lib/submit-website-form";
+import { submitWebsiteForm, FormSubmitError } from "@/lib/submit-website-form";
+import { HoneypotField, TurnstileWidget, TURNSTILE_SITE_KEY } from "@/components/FormSpamGuard";
 import { sendGTMEvent } from "@next/third-parties/google";
 
 const Careers = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      toast({ title: "Please complete the security check", description: "Tick the box above the button, then submit again.", variant: "destructive" });
+      return;
+    }
     const form = e.target as HTMLFormElement;
+    const picked = new FormData(form).get("resume");
+    if (picked instanceof File && picked.size > 5 * 1024 * 1024) {
+      toast({ title: "Resume is too large", description: "Please upload a PDF or Word file under 5MB.", variant: "destructive" });
+      return;
+    }
+    setIsSubmitting(true);
 
     try {
       const data = new FormData(form);
+      data.set("cf-turnstile-response", turnstileToken);
       const resume = data.get("resume");
       await submitWebsiteForm({
         localApiPath: "/api/careers",
@@ -52,14 +65,15 @@ const Careers = () => {
         description: "Thank you for applying. We will get back to you shortly.",
       });
       form.reset();
-    } catch {
+    } catch (err) {
       toast({
         title: "Something went wrong",
-        description: "Please try again or email us your resume directly.",
+        description: err instanceof FormSubmitError && err.message ? err.message : "Please try again or email us your resume directly.",
         variant: "destructive",
       });
     } finally {
       setIsSubmitting(false);
+      setTurnstileReset((n) => n + 1);
     }
   };
 
@@ -149,6 +163,9 @@ const Careers = () => {
                 <label htmlFor="resume" className="text-xs font-bold uppercase text-muted-foreground tracking-wider">Upload Resume (PDF/DOC, Max 5MB) *</label>
                 <input required type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" className="w-full bg-background border border-border rounded-md px-4 py-2 text-sm file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-bold file:uppercase file:tracking-widest file:bg-primary/20 file:text-primary hover:file:bg-primary/30 cursor-pointer transition-colors" />
               </div>
+
+              <HoneypotField />
+              <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileReset} />
 
               <div className="text-center pt-4">
                 <button
